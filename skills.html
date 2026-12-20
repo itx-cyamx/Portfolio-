@@ -1,0 +1,146 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skills | VELERION</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:'Inter',sans-serif;
+background:#080912;
+color:#fff;
+min-height:100vh;
+}
+a{text-decoration:none;color:inherit}
+header{
+width:100%;padding:22px 8%;
+display:flex;justify-content:space-between;
+align-items:center;border-bottom:1px solid #ffffff12;
+}
+.logo{font-size:24px;font-weight:800;letter-spacing:3px}
+.logo span{color:#8b75ff}
+nav{display:flex;gap:25px}
+nav a{font-size:13px;color:#aaa;transition:.3s}
+nav a:hover,nav a.active{color:#9c8aff}
+.menu{display:none;background:none;border:0;color:white;font-size:25px}
+main{max-width:1100px;margin:auto;padding:85px 8%}
+.tag{color:#9c8aff;font-size:12px;letter-spacing:3px;font-weight:700}
+h1{font-size:clamp(38px,7vw,65px);margin:18px 0}
+h1 span{color:#9c8aff}
+.intro{color:#aaa;line-height:1.8;max-width:650px;font-size:15px}
+.section-title{font-size:23px;margin:55px 0 22px}
+.skills{
+display:grid;grid-template-columns:repeat(2,1fr);gap:18px;
+}
+.skill{
+padding:25px;border:1px solid #ffffff14;
+border-radius:15px;background:linear-gradient(135deg,#111426,#0c0d18);
+transition:.3s;
+}
+.skill:hover{transform:translateY(-5px);border-color:#8b75ff66}
+.skill h3{font-size:18px;margin-bottom:12px}
+.skill p{font-size:13px;color:#aaa;line-height:1.8}
+.level{margin-top:17px;font-size:11px;color:#a99bff;letter-spacing:1px}
+.note{
+margin-top:40px;padding:25px;border-left:3px solid #8b75ff;
+background:#111322;border-radius:8px;
+color:#bbb;font-size:13px;line-height:1.8;
+}
+footer{
+padding:25px 8%;border-top:1px solid #ffffff12;
+color:#777;font-size:12px;text-align:center;
+}
+@media(max-width:650px){
+header{padding:20px 6%}
+.menu{display:block}
+nav{
+display:none;position:absolute;top:72px;left:0;width:100%;
+background:#10111e;padding:25px;
+flex-direction:column;gap:20px;
+}
+nav.show{display:flex}
+main{padding:65px 6%}
+.skills{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+<header>
+<a href="index.html" class="logo">VELERION<span>.</span></a>
+<button class="menu" onclick="toggleMenu()">☰</button>
+<nav id="nav">
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="skills.html" class="active">Skills</a>
+<a href="projects.html">Projects</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<main>
+<div class="tag">WHAT I WORK WITH</div>
+<h1>My <span>Skills.</span></h1>
+<p class="intro">
+I am continuously learning and improving my skills in web development and digital creativity. My focus is on building clean, modern and useful digital experiences.
+</p>
+
+<h2 class="section-title">Technical Skills</h2>
+
+<div class="skills">
+<div class="skill">
+<h3>HTML5</h3>
+<p>Creating structured, clean and accessible web pages using HTML.</p>
+<div class="level">LEARNING & PRACTISING</div>
+</div>
+
+<div class="skill">
+<h3>CSS3</h3>
+<p>Working with layouts, colors, animations and responsive website designs.</p>
+<div class="level">LEARNING & PRACTISING</div>
+</div>
+
+<div class="skill">
+<h3>JavaScript</h3>
+<p>Exploring interactive website features and basic programming concepts.</p>
+<div class="level">CURRENTLY LEARNING</div>
+</div>
+
+<div class="skill">
+<h3>AI Tools</h3>
+<p>Using AI tools to explore ideas, improve workflows and support development.</p>
+<div class="level">EXPLORING & IMPROVING</div>
+</div>
+
+<div class="skill">
+<h3>Responsive Design</h3>
+<p>Understanding how websites adapt to mobile phones, tablets and desktops.</p>
+<div class="level">LEARNING & PRACTISING</div>
+</div>
+
+<div class="skill">
+<h3>Creative Thinking</h3>
+<p>Exploring modern visual styles, layouts and creative digital solutions.</p>
+<div class="level">CONTINUOUSLY DEVELOPING</div>
+</div>
+</div>
+
+<div class="note">
+<strong>My mindset:</strong><br>
+Skills are built through practice. I believe in learning by creating real projects, improving every day and staying curious about new technology.
+</div>
+</main>
+
+<footer>© 2026 VELERION. Build Beyond Limits.</footer>
+
+<script>
+function toggleMenu(){
+document.getElementById("nav").classList.toggle("show");
+}
+</script>
+</body>
+</html>
