@@ -1,0 +1,806 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080810">
+<title>Velerion | Digital Creator</title>
+<meta name="description" content="Velerion — Independent digital creator exploring web development, creative design and digital experiences.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg:#080810;
+  --card:#11111d;
+  --blue:#5577ff;
+  --purple:#a16bff;
+  --text:#f5f5ff;
+  --muted:#9999ae;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+
+body::before {
+  content:"";
+  position:fixed;
+  width:500px;
+  height:500px;
+  top:-200px;
+  left:-180px;
+  background:#334bff;
+  filter:blur(180px);
+  opacity:.18;
+  pointer-events:none;
+}
+
+body::after {
+  content:"";
+  position:fixed;
+  width:450px;
+  height:450px;
+  right:-180px;
+  bottom:-150px;
+  background:#842cff;
+  filter:blur(180px);
+  opacity:.13;
+  pointer-events:none;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+nav {
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:100;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:20px 8%;
+  background:rgba(8,8,16,.82);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.logo {
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:2px;
+  background:linear-gradient(90deg,#fff,#8195ff,#bd8aff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.nav-links {
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+.nav-links a {
+  color:#b7b7c9;
+  font-size:13px;
+  transition:.3s;
+}
+
+.nav-links a:hover {
+  color:white;
+}
+
+.menu-btn {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:25px;
+  cursor:pointer;
+}
+
+section {
+  position:relative;
+  z-index:1;
+  padding:110px 9%;
+}
+
+.hero {
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+.tag {
+  border:1px solid #38395e;
+  padding:10px 18px;
+  border-radius:30px;
+  color:#b9baff;
+  background:rgba(91,94,255,.09);
+  font-size:12px;
+  letter-spacing:1px;
+  margin-bottom:28px;
+}
+
+.hero h1 {
+  font-size:clamp(55px,11vw,110px);
+  font-weight:900;
+  letter-spacing:-5px;
+  line-height:1;
+  background:linear-gradient(110deg,#fff 15%,#8096ff 55%,#bd7cff);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.hero h2 {
+  font-size:clamp(19px,3vw,28px);
+  margin-top:22px;
+  font-weight:500;
+}
+
+.hero p {
+  max-width:590px;
+  color:var(--muted);
+  line-height:1.9;
+  margin-top:20px;
+  font-size:14px;
+}
+
+.buttons {
+  display:flex;
+  gap:15px;
+  margin-top:35px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.btn {
+  padding:15px 25px;
+  border-radius:9px;
+  font-size:13px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.primary {
+  background:linear-gradient(100deg,var(--blue),var(--purple));
+  color:white;
+  box-shadow:0 5px 30px #6a60ff40;
+}
+
+.secondary {
+  border:1px solid #39394d;
+  background:#ffffff08;
+}
+
+.btn:hover {
+  transform:translateY(-4px);
+  box-shadow:0 10px 30px #7060ff35;
+}
+
+.scroll {
+  margin-top:65px;
+  color:#77778c;
+  font-size:11px;
+  letter-spacing:3px;
+}
+
+.section-label {
+  color:#8793ff;
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:15px;
+}
+
+.section-title {
+  font-size:clamp(30px,5vw,45px);
+  font-weight:800;
+  margin-bottom:20px;
+  letter-spacing:-1.5px;
+}
+
+.section-desc {
+  color:var(--muted);
+  line-height:1.9;
+  max-width:650px;
+  font-size:14px;
+}
+
+.about-grid {
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:45px;
+  align-items:center;
+}
+
+.about-box {
+  padding:35px;
+  background:linear-gradient(145deg,#17172a,#0e0e19);
+  border:1px solid #292940;
+  border-radius:18px;
+  box-shadow:0 15px 50px #0003;
+}
+
+.about-box h3 {
+  font-size:23px;
+  margin-bottom:18px;
+}
+
+.about-box p {
+  color:var(--muted);
+  line-height:1.9;
+  font-size:14px;
+}
+
+.values {
+  display:grid;
+  gap:15px;
+}
+
+.value {
+  padding:22px;
+  background:#121220;
+  border:1px solid #29293e;
+  border-radius:12px;
+}
+
+.value strong {
+  display:block;
+  margin-bottom:8px;
+}
+
+.value span {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.skills-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+  margin-top:35px;
+}
+
+.skill {
+  padding:25px;
+  background:var(--card);
+  border:1px solid #25253a;
+  border-radius:14px;
+  transition:.3s;
+}
+
+.skill:hover,.project:hover {
+  transform:translateY(-7px);
+  border-color:#6669ff;
+}
+
+.skill .symbol {
+  font-size:27px;
+  margin-bottom:17px;
+}
+
+.skill h3 {
+  font-size:16px;
+  margin-bottom:9px;
+}
+
+.skill p {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.8;
+}
+
+.projects-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:22px;
+  margin-top:35px;
+}
+
+.project {
+  overflow:hidden;
+  border:1px solid #29293e;
+  background:linear-gradient(145deg,#171727,#0d0d17);
+  border-radius:16px;
+  transition:.35s;
+}
+
+.project-cover {
+  height:190px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(circle at center,#383b85,#16162b 65%);
+  font-size:36px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:#e5e5ff;
+}
+
+.project:nth-child(2) .project-cover {
+  background:radial-gradient(circle at center,#795337,#1e1720 70%);
+}
+
+.project-info {
+  padding:25px;
+}
+
+.project-info h3 {
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.project-info p {
+  font-size:13px;
+  color:var(--muted);
+  line-height:1.8;
+  margin-bottom:20px;
+}
+
+.project-link {
+  display:inline-block;
+  font-size:12px;
+  color:#a4aaff;
+  font-weight:700;
+}
+
+.project-link:hover {
+  color:white;
+}
+
+.journey-box {
+  border-left:2px solid #7677ff;
+  padding:10px 0 10px 30px;
+  margin-top:30px;
+}
+
+.journey-box h3 {
+  font-size:20px;
+  margin-bottom:12px;
+}
+
+.journey-box p {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.9;
+}
+
+.contact {
+  text-align:center;
+}
+
+.contact .section-desc {
+  margin:auto;
+}
+
+.contact-card {
+  max-width:700px;
+  margin:35px auto 0;
+  padding:45px 25px;
+  background:linear-gradient(135deg,#17172c,#111120);
+  border:1px solid #393957;
+  border-radius:20px;
+}
+
+.contact-card h3 {
+  font-size:27px;
+  margin-bottom:15px;
+}
+
+.contact-card p {
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.8;
+}
+
+.contact-card .btn {
+  display:inline-block;
+  margin-top:25px;
+}
+
+footer {
+  position:relative;
+  z-index:1;
+  border-top:1px solid #252535;
+  padding:30px 8%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  color:#77778b;
+  font-size:11px;
+}
+
+footer strong {
+  color:white;
+  letter-spacing:2px;
+}
+
+.reveal {
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:750px) {
+  nav {
+    padding:17px 6%;
+  }
+
+  .menu-btn {
+    display:block;
+  }
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:65px;
+    left:0;
+    width:100%;
+    flex-direction:column;
+    background:#10101c;
+    padding:25px;
+    border-bottom:1px solid #333;
+  }
+
+  .nav-links.active {
+    display:flex;
+  }
+
+  section {
+    padding:85px 7%;
+  }
+
+  .hero h1 {
+    letter-spacing:-3px;
+  }
+
+  .about-grid {
+    grid-template-columns:1fr;
+  }
+
+  .skills-grid {
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .projects-grid {
+    grid-template-columns:1fr;
+  }
+
+  footer {
+    flex-direction:column;
+    text-align:center;
+  }
+}
+
+@media(max-width:400px) {
+  .skills-grid {
+    grid-template-columns:1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#home" class="logo">VELERION.</a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+
+  <div class="nav-links" id="navLinks">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#journey">Journey</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+  <div class="tag">INDEPENDENT DIGITAL CREATOR</div>
+
+  <h1>VELERION</h1>
+
+  <h2>Building Ideas Into Digital Experiences.</h2>
+
+  <p>
+    I am an independent digital creator exploring web development,
+    creative design and modern digital experiences.
+    Every project is another opportunity to learn, create and improve.
+  </p>
+
+  <div class="buttons">
+    <a href="#projects" class="btn primary">Explore My Work ↗</a>
+    <a href="#contact" class="btn secondary">Let's Connect</a>
+  </div>
+
+  <div class="scroll">SCROLL TO EXPLORE ↓</div>
+</section>
+
+<!-- ABOUT -->
+
+<section id="about" class="reveal">
+  <div class="section-label">01 / ABOUT ME</div>
+  <div class="about-grid">
+
+    <div>
+      <h2 class="section-title">A Mind That Loves Creating.</h2>
+
+      <p class="section-desc">
+        I believe that great digital experiences begin with curiosity
+        and a willingness to keep learning.
+
+        My journey revolves around exploring technology,
+        developing websites and turning creative ideas into
+        something people can actually experience.
+      </p>
+    </div>
+
+    <div class="about-box">
+      <h3>Behind Velerion.</h3>
+      <p>
+        Not just a name, but a creative identity built around
+        experimentation, consistency and growth.
+
+        I am continuously developing my skills and building
+        projects that represent my progress.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="values" style="margin-top:25px;grid-template-columns:repeat(3,1fr);display:grid;">
+    <div class="value">
+      <strong>Creativity</strong>
+      <span>Exploring new ideas and visual possibilities.</span>
+    </div>
+    <div class="value">
+      <strong>Learning</strong>
+      <span>Improving through practice and experimentation.</span>
+    </div>
+    <div class="value">
+      <strong>Consistency</strong>
+      <span>Building better things one step at a time.</span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills" class="reveal">
+  <div class="section-label">02 / MY SKILLS</div>
+
+  <h2 class="section-title">What I Work With.</h2>
+
+  <p class="section-desc">
+    Technologies and creative tools I am exploring
+    and developing my skills in.
+  </p>
+
+  <div class="skills-grid">
+
+    <div class="skill">
+      <div class="symbol">🌐</div>
+      <h3>HTML</h3>
+      <p>Building structured and accessible web pages.</p>
+    </div>
+
+    <div class="skill">
+      <div class="symbol">🎨</div>
+      <h3>CSS</h3>
+      <p>Exploring layouts, responsive design and styling.</p>
+    </div>
+
+    <div class="skill">
+      <div class="symbol">⚡</div>
+      <h3>JavaScript</h3>
+      <p>Learning interactive and dynamic web experiences.</p>
+    </div>
+
+    <div class="skill">
+      <div class="symbol">🤖</div>
+      <h3>AI Tools</h3>
+      <p>Experimenting with AI-assisted creative workflows.</p>
+    </div>
+
+    <div class="skill">
+      <div class="symbol">📱</div>
+      <h3>Responsive Design</h3>
+      <p>Creating layouts for different screen sizes.</p>
+    </div>
+
+    <div class="skill">
+      <div class="symbol">💡</div>
+      <h3>Creative Thinking</h3>
+      <p>Turning ideas into practical digital concepts.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects" class="reveal">
+  <div class="section-label">03 / SELECTED WORK</div>
+
+  <h2 class="section-title">Projects & Experiments.</h2>
+
+  <p class="section-desc">
+    A collection of digital projects I have worked on.
+    Each one represents a part of my creative journey.
+  </p>
+
+  <div class="projects-grid">
+
+    <div class="project">
+      <div class="project-cover">TASKPILOT</div>
+
+      <div class="project-info">
+        <h3>TaskPilot Digital</h3>
+
+        <p>
+          A digital agency website concept focused on
+          website solutions, digital services and AI-powered support.
+        </p>
+
+        <a class="project-link"
+           href="https://itx-cyamx.github.io/taskpilot_digital/"
+           target="_blank" rel="noopener">
+          VIEW PROJECT ↗
+        </a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-cover">LUXESPACE</div>
+
+      <div class="project-info">
+        <h3>LuxeSpace Interiors</h3>
+
+        <p>
+          A luxury-inspired interior and hospitality website
+          concept featuring elegant visual presentation.
+        </p>
+
+        <a class="project-link"
+           href="https://itx-cyamx.github.io/luxespace-interiors/"
+           target="_blank" rel="noopener">
+          VIEW PROJECT ↗
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- JOURNEY -->
+
+<section id="journey" class="reveal">
+  <div class="section-label">04 / MY JOURNEY</div>
+
+  <h2 class="section-title">Still Learning. Always Building.</h2>
+
+  <div class="journey-box">
+    <h3>The Beginning</h3>
+    <p>
+      Started exploring website creation and digital design
+      with curiosity and a desire to build something of my own.
+    </p>
+  </div>
+
+  <div class="journey-box">
+    <h3>Learning By Doing</h3>
+    <p>
+      Working on personal projects, experimenting with tools
+      and understanding how digital experiences are created.
+    </p>
+  </div>
+
+  <div class="journey-box">
+    <h3>What's Next?</h3>
+    <p>
+      Improving my development skills, building better projects
+      and continuing to explore new possibilities.
+    </p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact" class="contact reveal">
+  <div class="section-label">05 / GET IN TOUCH</div>
+
+  <h2 class="section-title">Have An Idea? Let's Connect.</h2>
+
+  <p class="section-desc">
+    Interested in discussing a project, sharing ideas
+    or simply connecting? My Telegram is open.
+  </p>
+
+  <div class="contact-card">
+    <h3>Let's Create Something.</h3>
+
+    <p>
+      Every great project starts with a conversation.
+      Feel free to reach out.
+    </p>
+
+    <a class="btn primary"
+       href="https://t.me/Vx_loriyon"
+       target="_blank" rel="noopener">
+      CONNECT ON TELEGRAM ↗
+    </a>
+  </div>
+</section>
+
+<footer>
+  <strong>VELERION.</strong>
+
+  <span>© 2026 Velerion. Built with creativity.</span>
+
+  <span>BUILD BEYOND LIMITS.</span>
+</footer>
+
+<script>
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+  menuBtn.textContent =
+    navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menuBtn.textContent = "☰";
+  });
+});
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("show");
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
+
+</body>
+</html>
